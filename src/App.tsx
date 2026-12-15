@@ -1,16 +1,21 @@
-import type { FormEvent } from "react";
-
 const curriculum = [
-  "Quality Assurance and Quality Control (QA/QC)",
+  "Quality Assurance & Quality Control (QA/QC)",
   "Project Management Fundamentals",
   "Construction Methodology",
-  "Site Execution Techniques",
-  "Safety Management Systems",
-  "Metro Rail and Infrastructure Projects",
-  "Contract and Compliance Management",
-  "Industry Documentation Practices",
-  "Inspection and Audit Procedures",
-  "Multistorey buildings, Roads, PEB structures",
+  "Site Execution & Supervision Techniques",
+  "Construction Safety Management Systems",
+  "Metro Rail & Infrastructure Projects",
+  "Contract & Compliance Management",
+  "Construction Documentation & Reporting",
+  "Inspection, Testing & Audit Procedures",
+  {
+    title: "Specialized Project Exposure",
+    children: [
+      "Multistorey Buildings",
+      "Road & Highway Projects",
+      "Pre-Engineered Buildings (PEB)",
+    ],
+  },
 ];
 
 const Arrow = () => (
@@ -37,41 +42,39 @@ function SectionHeading({
   );
 }
 
-function NumberedList({ items }: { items: string[] }) {
+function NumberedList({
+  items,
+}: {
+  items: (string | { title: string; children: string[] })[];
+}) {
   return (
     <ol className="numbered-list">
-      {items.map((item) => (
-        <li key={item}>
-          <span>{item}</span>
-        </li>
-      ))}
+      {items.map((item) => {
+        const title = typeof item === "string" ? item : item.title;
+        return (
+          <li key={title}>
+            <span>{title}</span>
+            {typeof item !== "string" && (
+              <ul>
+                {item.children.map((child) => (
+                  <li key={child}>{child}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }
 
 export default function App() {
-  // function handleQuerySubmit(event: FormEvent<HTMLFormElement>) {
-  //   event.preventDefault();
-  //   const formData = new FormData(event.currentTarget);
-  //   const subject = `Website query from ${formData.get("name")}`;
-  //   const body = [
-  //     `Name: ${formData.get("name")}`,
-  //     `Contact: ${formData.get("contact")}`,
-  //     `Email: ${formData.get("email")}`,
-  //     "",
-  //     "Query:",
-  //     formData.get("query"),
-  //   ].join("\n");
-
-  //   window.location.href = `mailto:civicraftedge@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  // }
-
   return (
     <div className="site-shell">
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="Civi Craft Edge home">
+        <a className="brand" href="#top" aria-label="CiviCraft Edge home">
           <span>
-            CIVI CRAFT <b>EDGE</b>
+            CiviCraft <b>EDGE</b>
           </span>
         </a>
         <nav aria-label="Primary navigation">
@@ -91,16 +94,16 @@ export default function App() {
           <div className="hero-image" aria-hidden="true" />
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-content">
-            <p className="eyebrow">Civil engineering finishing school</p>
+            <p className="eyebrow">Civil Engineering Finishing School</p>
             <h1>
-              From classroom learning to <em>construction leadership.</em>
+              From Classroom Learning to <em>Industry-Ready Professionals</em>
             </h1>
             <p className="hero-copy">
-              Civil engineering graduates often possess theoretical knowledge
-              but lack the practical industry exposure required by employers.
-              Civi Craft Edge bridges that gap with hands-on training,
-              real-world project insights and mentorship from an industry
-              veterans.
+              Civil engineering graduates often have a strong academic
+              foundation but lack the practical experience and industry exposure
+              needed to succeed in the construction sector. Civi Craft Edge
+              bridges this gap through hands-on training, real-world project
+              insights, and guidance from experienced industry professionals.
             </p>
             <div className="hero-actions">
               <a className="button primary" href="#learn">
@@ -117,26 +120,27 @@ export default function App() {
           <div className="container">
             <div className="intro-grid">
               <SectionHeading
-                label="Why Civi Craft Edge"
-                title="Ready to stand out in the construction industry?"
+                label="Why CiviCraft Edge"
+                title="Turning Potential into Professional Excellence."
               />
               <p className="lead large">
-                Academic knowledge plus practical experience equals career
-                success. Our structured learning framework turns participants
-                into industry-ready professionals.
+                Combining engineering knowledge with practical industry
+                experience, Civi Craft Edge prepares aspiring civil engineers to
+                meet real-world challenges and grow into confident,
+                industry-ready professionals.
               </p>
             </div>
             <div className="feature-grid">
               {[
                 [
                   "01",
-                  "Learn from industry leaders",
-                  "Training and mentoring by Muhammad Thahir, PMP, a construction and infrastructure expert with over 30 years of international experience in India, the UAE and Qatar.",
+                  "Learn from industry experience",
+                  "Gain practical knowledge and insights from Muhammad Thahir, PMP, who brings over 30 years of experience in construction and infrastructure projects across India, the UAE, and Qatar.Gain practical knowledge and insights from Muhammad Thahir, PMP, who brings over 30 years of experience in construction and infrastructure projects across India, the UAE, and Qatar.",
                 ],
                 [
                   "02",
-                  "Real-world construction knowledge",
-                  "See how major projects are planned, executed, monitored and delivered, through actual case studies from metro rail, hospital and international infrastructure projects.",
+                  "Learn from real-world projects",
+                  "Understand how major construction projects are planned, executed, monitored, and delivered through practical case studies from metro rail, hospital, and international infrastructure projects.",
                 ],
                 [
                   "03",
@@ -164,14 +168,15 @@ export default function App() {
           <div className="container two-column">
             <div className="sticky-copy">
               <p className="eyebrow">Curriculum</p>
-              <h2>Practical skills rarely taught in academic institutions.</h2>
+              <h2>Practical skills beyond the classroom.</h2>
               <p className="lead">
-                Hands-on topics that site teams and employers expect from day
-                one.
+                Hands-on training in the real-world skills expected by site
+                teams and employers from day one.
               </p>
               <div className="curriculum-note">
-                <span>Industry focused</span>
-                <span>Practice led</span>
+                <span>Learn the skills.</span>
+                <span>Understand the process.</span>
+                <span>Build the confidence to lead.</span>
               </div>
             </div>
             <NumberedList items={curriculum} />
@@ -182,16 +187,16 @@ export default function App() {
           <div className="container split-content">
             <SectionHeading
               label="Career readiness"
-              title="Skills employers value most."
-              lead="Alongside technical learning, you will develop the professional strengths that carry a career forward."
+              title="The professional skills that make a difference."
+              lead="Beyond technical knowledge, build the professional capabilities and workplace skills needed to succeed and progress in the construction industry."
             />
             <div className="skill-stack">
               {[
-                "Technical competence",
-                "Professional communication",
-                "Problem solving",
-                "Leadership skills",
-                "Industry best practices",
+                "Technical Competence",
+                "Professional Communication",
+                "Problem-Solving Skills",
+                "Leadership & Teamwork",
+                "Industry Best Practices",
               ].map((skill, index) => (
                 <div key={skill}>
                   <span>0{index + 1}</span>
@@ -206,28 +211,26 @@ export default function App() {
           <div className="container">
             <SectionHeading
               label="Who can join"
-              title="Built for people starting or restarting in construction."
-              lead="If you have a civil engineering background and want practical exposure, this program is for you."
+              title="A pathway for aspiring and transitioning construction professionals."
+              lead="Designed for individuals with a civil engineering background who want to develop practical skills, gain industry exposure, and pursue opportunities in the construction sector."
             />
             <div className="pill-grid">
               {[
-                "Civil engineering students",
-                "Pre-final year B.Tech",
-                "Final year B.Tech",
-                "Diploma students",
-                "M.Tech students",
-                "Civil engineering graduates",
-                "Fresh graduates seeking practical exposure",
-                "Job seekers preparing for industry careers",
-                "Returning professionals",
+                "Civil Engineering Students",
+                "Diploma Students",
+                "M.Tech Students",
+                "Civil Engineering Graduates",
+                "Job Seekers Aspiring to Enter the Construction Industry",
+                "Professionals from Other Sectors Seeking to Transition into Construction",
               ].map((item) => (
                 <span key={item}>{item}</span>
               ))}
             </div>
             <p className="footnote">
-              <b>Returning professionals</b> are civil engineering graduates
-              working in other sectors who wish to re-enter the construction
-              industry.
+              <b>For transitioning professionals: </b>
+              Civil engineering graduates currently working in other sectors who
+              wish to apply their engineering background and pursue
+              opportunities in construction.
             </p>
           </div>
         </section>
@@ -292,8 +295,8 @@ export default function App() {
                 <p className="mentor-monogram">MT</p>
                 <h2>Muhammad Thahir</h2>
                 <p className="credentials">
-                  <b>PMP, PRINCE2 Agile, C.Eng, PE, Lead Auditor</b> (ISO
-                  9001:2015 and ISO 45001:2018)
+                  <b>PMP, PRINCE2 Agile, C.Eng, PE, Lead Auditor</b> <br />
+                  (ISO 9001:2015 and ISO 45001:2018)
                 </p>
                 <p>
                   Over 30 years in construction of multistorey buildings, Seven
@@ -327,7 +330,8 @@ export default function App() {
         <div className="footer-top">
           <form
             className="query-form"
-            // onSubmit={handleQuerySubmit}
+            name="queryFOrm"
+            method="POST"
             data-netlify="true"
           >
             <p className="eyebrow">Send us a query</p>
@@ -394,10 +398,10 @@ export default function App() {
         <div className="footer-bottom">
           <a className="brand footer-brand" href="#top">
             <span>
-              CIVI CRAFT <b>EDGE</b>
+              CiviCraft <b>EDGE</b>
             </span>
           </a>
-          <p>© 2026 Civi Craft Edge</p>
+          <p>© 2026 CiviCraft Edge</p>
         </div>
       </footer>
     </div>

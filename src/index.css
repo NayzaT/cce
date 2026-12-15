@@ -76,7 +76,7 @@
   align-items: center;
   color: var(--navy);
   display: flex;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-decoration: none;
@@ -460,28 +460,40 @@ footer h2 {
   padding: 0;
 }
 
-.numbered-list li {
+.numbered-list > li {
   align-items: center;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   counter-increment: item;
   display: grid;
-  gap: 20px;
+  column-gap: 20px;
   grid-template-columns: 42px 1fr;
   min-height: 68px;
 }
 
-.numbered-list li::before {
+.numbered-list > li::before {
   color: var(--gold-light);
   content: counter(item, decimal-leading-zero);
   font-family: "DM Serif Display", serif;
   font-size: 13px;
 }
 
-.numbered-list li span {
+.numbered-list > li > span {
   font-family: "DM Sans", system-ui, -apple-system, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
   padding: 12px 0;
+}
+
+.numbered-list > li > ul {
+  grid-column: 2;
+  list-style: disc;
+  margin: 0;
+  padding: 0 0 18px 20px;
+}
+
+.numbered-list > li > ul li {
+  line-height: 1.6;
+  padding: 3px 0;
 }
 
 .skills-section {
