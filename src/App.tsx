@@ -8,6 +8,7 @@ const curriculum = [
   "Contract and Compliance Management",
   "Industry Documentation Practices",
   "Inspection and Audit Procedures",
+  "Multistorey buildings, Roads, PEB structures",
 ];
 
 const Arrow = () => (
@@ -16,7 +17,15 @@ const Arrow = () => (
   </svg>
 );
 
-function SectionHeading({ label, title, lead }: { label: string; title: string; lead?: string }) {
+function SectionHeading({
+  label,
+  title,
+  lead,
+}: {
+  label: string;
+  title: string;
+  lead?: string;
+}) {
   return (
     <div className="section-heading">
       <p className="eyebrow dark">{label}</p>
@@ -69,9 +78,10 @@ export default function App() {
               From classroom learning to <em>construction leadership.</em>
             </h1>
             <p className="hero-copy">
-              Civil engineering graduates often possess theoretical knowledge but lack the practical
-              industry exposure required by employers. Civi Craft Edge bridges that gap with
-              hands-on training, real-world project insights and mentorship from an industry
+              Civil engineering graduates often possess theoretical knowledge
+              but lack the practical industry exposure required by employers.
+              Civi Craft Edge bridges that gap with hands-on training,
+              real-world project insights and mentorship from an industry
               veterans.
             </p>
             <div className="hero-actions">
@@ -93,8 +103,9 @@ export default function App() {
                 title="Ready to stand out in the construction industry?"
               />
               <p className="lead large">
-                Academic knowledge plus practical experience equals career success. Our structured
-                learning framework turns participants into industry-ready professionals.
+                Academic knowledge plus practical experience equals career
+                success. Our structured learning framework turns participants
+                into industry-ready professionals.
               </p>
             </div>
             <div className="feature-grid">
@@ -137,7 +148,8 @@ export default function App() {
               <p className="eyebrow">Curriculum</p>
               <h2>Practical skills rarely taught in academic institutions.</h2>
               <p className="lead">
-                Hands-on topics that site teams and employers expect from day one.
+                Hands-on topics that site teams and employers expect from day
+                one.
               </p>
               <div className="curriculum-note">
                 <span>Industry focused</span>
@@ -194,8 +206,9 @@ export default function App() {
               ))}
             </div>
             <p className="footnote">
-              <b>Returning professionals</b> are civil engineering graduates working in other
-              sectors who wish to re-enter the construction industry.
+              <b>Returning professionals</b> are civil engineering graduates
+              working in other sectors who wish to re-enter the construction
+              industry.
             </p>
           </div>
         </section>
@@ -245,8 +258,8 @@ export default function App() {
                 ]}
               />
               <p className="footnote">
-                Opportunities are not guaranteed and depend on performance and employer
-                requirements.
+                Opportunities are not guaranteed and depend on performance and
+                employer requirements.
               </p>
             </div>
           </div>
@@ -260,17 +273,21 @@ export default function App() {
                 <p className="mentor-monogram">MT</p>
                 <h2>Muhammad Thahir</h2>
                 <p className="credentials">
-                  <b>PMP, PRINCE2 Agile, C.Eng, PE, Lead Auditor</b> (ISO 9001:2015 and ISO
-                  45001:2018)
+                  <b>PMP, PRINCE2 Agile, C.Eng, PE, Lead Auditor</b> (ISO
+                  9001:2015 and ISO 45001:2018)
                 </p>
                 <p>
-                  Over 30 years in construction and infrastructure across India, the UAE and Qatar,
-                  including major metro rail programs.
+                  Over 30 years in construction of multistorey buildings, Seven
+                  star hospitals and infrastructure across India, the UAE and
+                  Qatar, including major metro rail programs.
                 </p>
               </div>
               <div className="roles">
                 {[
-                  ["Chief Quality Assurance Expert", "Mumbai Metro (Hill International)"],
+                  [
+                    "Chief Quality Assurance Expert",
+                    "Mumbai Metro (Hill International)",
+                  ],
                   ["Director Quality Assurance", "AECOM"],
                   ["Additional General Manager", "Kochi Metro Rail Ltd."],
                   ["Deputy General Manager", "Gujarat Metro Rail Corporation"],
@@ -295,13 +312,13 @@ export default function App() {
           </div>
           <div className="contact-card">
             <p className="contact-label">Contact us</p>
-            <a href="mailto:hello@civicraftedge.com">
+            <a href="mailto:civicraftedge@gmail.com">
               <span>Email</span>
-              hello@civicraftedge.com
+              civicraftedge@gmail.com
             </a>
-            <a href="tel:+910000000000">
+            <a href="tel:+917021989147">
               <span>Phone</span>
-              +91 00000 00000
+              +91 7021989147
             </a>
           </div>
         </div>
