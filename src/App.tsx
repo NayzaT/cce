@@ -328,6 +328,7 @@ export default function App() {
           <form
             className="query-form"
             // onSubmit={handleQuerySubmit}
+            data-netlify="true"
           >
             <p className="eyebrow">Send us a query</p>
             <label>
