@@ -1,3 +1,5 @@
+import type { FormEvent } from "react";
+
 const curriculum = [
   "Quality Assurance and Quality Control (QA/QC)",
   "Project Management Fundamentals",
@@ -48,6 +50,22 @@ function NumberedList({ items }: { items: string[] }) {
 }
 
 export default function App() {
+  // function handleQuerySubmit(event: FormEvent<HTMLFormElement>) {
+  //   event.preventDefault();
+  //   const formData = new FormData(event.currentTarget);
+  //   const subject = `Website query from ${formData.get("name")}`;
+  //   const body = [
+  //     `Name: ${formData.get("name")}`,
+  //     `Contact: ${formData.get("contact")}`,
+  //     `Email: ${formData.get("email")}`,
+  //     "",
+  //     "Query:",
+  //     formData.get("query"),
+  //   ].join("\n");
+
+  //   window.location.href = `mailto:civicraftedge@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  // }
+
   return (
     <div className="site-shell">
       <header className="site-header">
@@ -196,6 +214,7 @@ export default function App() {
                 "Civil engineering students",
                 "Pre-final year B.Tech",
                 "Final year B.Tech",
+                "Diploma students",
                 "M.Tech students",
                 "Civil engineering graduates",
                 "Fresh graduates seeking practical exposure",
@@ -306,19 +325,68 @@ export default function App() {
 
       <footer id="contact">
         <div className="footer-top">
-          <div>
-            <p className="eyebrow">Build the edge that industry expects</p>
-            <h2>From classroom learning to construction leadership.</h2>
-          </div>
+          <form
+            className="query-form"
+            // onSubmit={handleQuerySubmit}
+          >
+            <p className="eyebrow">Send us a query</p>
+            <label>
+              Name
+              <input autoComplete="name" name="name" required />
+            </label>
+            <label>
+              Phone number
+              <input autoComplete="tel" name="contact" type="tel" required />
+            </label>
+            <label>
+              Email
+              <input autoComplete="email" name="email" type="email" required />
+            </label>
+            <label>
+              Query
+              <textarea name="query" rows={4} required />
+            </label>
+            <button className="button primary" type="submit">
+              Submit <Arrow />
+            </button>
+          </form>
           <div className="contact-card">
             <p className="contact-label">Contact us</p>
             <a href="mailto:civicraftedge@gmail.com">
-              <span>Email</span>
+              <svg viewBox="0 0 24 24" aria-label="Email" role="img">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m4 7 8 6 8-6" />
+              </svg>
               civicraftedge@gmail.com
             </a>
             <a href="tel:+917021989147">
-              <span>Phone</span>
+              <svg viewBox="0 0 24 24" aria-label="Phone" role="img">
+                <path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2Z" />
+              </svg>
               +91 7021989147
+            </a>
+            <a
+              href="https://maps.app.goo.gl/5vfHqaHgEq8KAHu36"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-label="Location" role="img">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              Trivandrum, Kerala
+            </a>
+            <a
+              className="whatsapp-button"
+              href="https://wa.me/917021989147"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.6Z" />
+                <path d="M8.5 8.2c.2-.5.4-.5.7-.5h.3c.2 0 .4.1.5.4l.7 1.5c.1.2.1.4-.1.6l-.6.7a6.1 6.1 0 0 0 2.9 2.9l.7-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5v.3c0 .4-.1.6-.5.8-.4.3-1 .4-1.6.2-2.7-.8-5.2-3.3-6-6-.2-.6-.1-1.2.5-1.3Z" />
+              </svg>
+              Contact on WhatsApp <Arrow />
             </a>
           </div>
         </div>
