@@ -378,7 +378,7 @@ export default function App() {
             </a>
             <a
               className="whatsapp-button"
-              href="https://wa.me/917021989147"
+              href="https://wa.me/917021989147?text=I%20have%20a%20query%for%20civicraftedge"
               target="_blank"
               rel="noopener noreferrer"
             >
