@@ -6,6 +6,8 @@ const curriculum = [
   "Construction Safety Management Systems",
   "Metro Rail & Infrastructure Projects",
   "Contract & Compliance Management",
+  "Construction Estimation and Quantity Surveying",
+  "Project Planning, Progress Monitoring and Reporting",
   "Construction Documentation & Reporting",
   "Inspection, Testing & Audit Procedures",
   {
@@ -135,12 +137,12 @@ export default function App() {
                 [
                   "01",
                   "Learn from industry experience",
-                  "Gain practical knowledge and insights from Muhammad Thahir, PMP, who brings over 30 years of experience in construction and infrastructure projects across India, the UAE, and Qatar.Gain practical knowledge and insights from Muhammad Thahir, PMP, who brings over 30 years of experience in construction and infrastructure projects across India, the UAE, and Qatar.",
+                  "Gain practical knowledge, real-world insights, and proven industry practices from Muhammad Thahir, PMP, a seasoned construction professional with over 30 years of experience delivering complex construction and infrastructure projects across India, UAE, and Qatar.",
                 ],
                 [
                   "02",
                   "Learn from real-world projects",
-                  "Understand how major construction projects are planned, executed, monitored, and delivered through practical case studies from metro rail, hospital, and international infrastructure projects.",
+                  "Explore practical case studies from landmark projects including Metro Rail systems, Railway infrastructure, Seven-Star Hospitals, Multi-Storied Buildings, Roads & Bridges, Prefabricated Structures, and international infrastructure developments. Understand the complete project lifecycle from planning and execution to monitoring, control, and successful delivery.",
                 ],
                 [
                   "03",
@@ -212,26 +214,21 @@ export default function App() {
             <SectionHeading
               label="Who can join"
               title="A pathway for aspiring and transitioning construction professionals."
-              lead="Designed for individuals with a civil engineering background who want to develop practical skills, gain industry exposure, and pursue opportunities in the construction sector."
+              lead="Designed for individuals with a civil engineering background who want to develop practical skills, gain industry exposure, and build successful careers in the construction and infrastructure sector."
             />
+            <h5>This program is ideal for:</h5>
             <div className="pill-grid">
               {[
-                "Civil Engineering Students",
-                "Diploma Students",
-                "M.Tech Students",
+                "Diploma/B.Tech/M.Tech Civil Engineering Students",
                 "Civil Engineering Graduates",
-                "Job Seekers Aspiring to Enter the Construction Industry",
-                "Professionals from Other Sectors Seeking to Transition into Construction",
+                "Professionals from non-construction sectors seeking a career transition",
+                "Retired engineers looking to enter or re-enter the construction industry",
+                "Technical professionals interested in infrastructure and project management",
+                "Individuals seeking practical exposure to construction project execution and quality management",
               ].map((item) => (
                 <span key={item}>{item}</span>
               ))}
             </div>
-            <p className="footnote">
-              <b>For transitioning professionals: </b>
-              Civil engineering graduates currently working in other sectors who
-              wish to apply their engineering background and pursue
-              opportunities in construction.
-            </p>
           </div>
         </section>
 
@@ -310,10 +307,11 @@ export default function App() {
                     "Chief Quality Assurance Expert",
                     "Mumbai Metro (Hill International)",
                   ],
-                  ["Director Quality Assurance", "AECOM"],
+                  ["Director Quality Assurance", "Surat Metro (AECOM)"],
                   ["Additional General Manager", "Kochi Metro Rail Ltd."],
                   ["Deputy General Manager", "Gujarat Metro Rail Corporation"],
-                  ["Senior Construction Manager", "Dubai Metro"],
+                  ["Senior Construction Engineer", "Dubai Metro"],
+                  ["Section Manager", "Sitra Project, Qatar"],
                 ].map(([role, company]) => (
                   <div key={role}>
                     <span>{company}</span>
