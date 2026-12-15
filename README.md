@@ -1,6 +1,6 @@
-# Civi Craft Edge
+# CiviCraft Edge
 
-React and Vite website for Civi Craft Edge.
+React and Vite website for CiviCraft Edge.
 
 ## Local development
 
