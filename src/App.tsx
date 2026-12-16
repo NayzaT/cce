@@ -311,7 +311,7 @@ export default function App() {
                   ["Additional General Manager", "Kochi Metro Rail Ltd."],
                   ["Deputy General Manager", "Gujarat Metro Rail Corporation"],
                   ["Senior Construction Engineer", "Dubai Metro"],
-                  ["Section Manager", "Sitra Project, Qatar"],
+                  ["Section Manager", "Sidra Project, Qatar"],
                 ].map(([role, company]) => (
                   <div key={role}>
                     <span>{company}</span>

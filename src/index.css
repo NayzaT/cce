@@ -56,7 +56,7 @@
 }
 
 .site-shell {
-  overflow: hidden;
+  overflow: clip;
 }
 
 .site-header {
