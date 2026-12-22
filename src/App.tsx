@@ -298,7 +298,7 @@ export default function App() {
                 <p>
                   Over 30 years in construction of multistorey buildings, Seven
                   star hospitals and infrastructure across India, the UAE and
-                  Qatar, including major metro rail programs.
+                  Qatar, including major metro rail projects.
                 </p>
               </div>
               <div className="roles">
@@ -328,9 +328,9 @@ export default function App() {
         <div className="footer-top">
           <form
             className="query-form"
-            name="queryFOrm"
+            name="queryForm"
             method="POST"
-            data-netlify="true"
+            id="google-sheet-form"
           >
             <p className="eyebrow">Send us a query</p>
             <label>
@@ -349,7 +349,7 @@ export default function App() {
               Query
               <textarea name="query" rows={4} required />
             </label>
-            <button className="button primary" type="submit">
+            <button className="button primary" type="submit" id="submit-btn">
               Submit <Arrow />
             </button>
           </form>
