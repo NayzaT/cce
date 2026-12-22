@@ -1,3 +1,17 @@
+import { FormEvent, useEffect, useState } from "react";
+
+const GOOGLE_SHEET_WEBAPP_URL =
+  "https://script.google.com/macros/s/AKfycbzHYa4J6zl7Ns-3609Nz8gFWGI9YI1BbnpER4awqa1pGfNau4moREIkiCajWg7I_Pvh/exec";
+const RECAPTCHA_SITE_KEY = "6LeuqE4uAAAAAHjeoXPOmz8td5H5Px-vWm2ltv4I";
+
+const navLinks = [
+  ["#why", "Why us"],
+  ["#learn", "Curriculum"],
+  ["#join", "Who can join"],
+  ["#mentor", "Mentor"],
+  ["#contact", "Contact"],
+] as const;
+
 const curriculum = [
   "Quality Assurance & Quality Control (QA/QC)",
   "Project Management Fundamentals",
@@ -70,26 +84,146 @@ function NumberedList({
   );
 }
 
+function sanitizeSheetCell(value: string): string {
+  const trimmed = value.trimStart();
+  return /^[=+\-@]/.test(trimmed) ? `'${value}` : value;
+}
+
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [formStatus, setFormStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
+  const [formMessage, setFormMessage] = useState("");
+
+  async function handleQuerySubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    setFormStatus("submitting");
+    setFormMessage("");
+
+    const grecaptcha = (
+      window as Window & {
+        grecaptcha?: {
+          ready: (cb: () => void) => void;
+          execute: (
+            siteKey: string,
+            options: { action: string }
+          ) => Promise<string>;
+        };
+      }
+    ).grecaptcha;
+
+    if (!grecaptcha) {
+      setFormStatus("error");
+      setFormMessage("reCAPTCHA is still loading. Please try again.");
+      return;
+    }
+
+    const data = new FormData(form);
+    const payload = new URLSearchParams();
+    data.forEach((value, key) => {
+      payload.append(key, sanitizeSheetCell(String(value)));
+    });
+    payload.set("timestamp", new Date().toISOString());
+
+    try {
+      const recaptchaToken = await new Promise<string>((resolve, reject) => {
+        grecaptcha.ready(() => {
+          grecaptcha
+            .execute(RECAPTCHA_SITE_KEY, { action: "submit" })
+            .then(resolve, reject);
+        });
+      });
+      payload.set("g-recaptcha-response", recaptchaToken);
+
+      await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: payload,
+      });
+      form.reset();
+      setFormStatus("success");
+      setFormMessage("Thank you! Your query has been submitted.");
+    } catch {
+      setFormStatus("error");
+      setFormMessage(
+        "Unable to submit right now. Please try again or reach out via WhatsApp."
+      );
+    }
+  }
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   return (
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#top" aria-label="CiviCraft Edge home">
           <span>
-            CiviCraft <b>EDGE</b>
+            CiviCraft <b>Edge</b>
           </span>
         </a>
         <nav aria-label="Primary navigation">
-          <a href="#why">Why us</a>
-          <a href="#learn">Curriculum</a>
-          <a href="#join">Who can join</a>
-          <a href="#mentor">Mentor</a>
-          <a href="#contact">Contact</a>
+          {navLinks.map(([href, label]) => (
+            <a key={href} href={href}>
+              {label}
+            </a>
+          ))}
         </nav>
-        <a className="header-cta" href="#learn">
-          Explore program <Arrow />
-        </a>
+        <div className="header-actions">
+          <a
+            className="header-cta"
+            href="#learn"
+            aria-label="Explore program"
+          >
+            <span>Explore program</span> <Arrow />
+          </a>
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {menuOpen ? (
+                <path d="M6 6l12 12M18 6 6 18" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
+        </div>
       </header>
+
+      {menuOpen && (
+        <nav
+          id="mobile-nav"
+          className="mobile-nav"
+          aria-label="Mobile navigation"
+        >
+          {navLinks.map(([href, label]) => (
+            <a key={href} href={href} onClick={() => setMenuOpen(false)}>
+              {label}
+            </a>
+          ))}
+          <a
+            className="mobile-nav-cta"
+            href="#learn"
+            onClick={() => setMenuOpen(false)}
+          >
+            Explore program <Arrow />
+          </a>
+        </nav>
+      )}
 
       <main id="top">
         <section className="hero">
@@ -103,7 +237,7 @@ export default function App() {
             <p className="hero-copy">
               Civil engineering graduates often have a strong academic
               foundation but lack the practical experience and industry exposure
-              needed to succeed in the construction sector. Civi Craft Edge
+              needed to succeed in the construction sector. CiviCraft Edge
               bridges this gap through hands-on training, real-world project
               insights, and guidance from experienced industry professionals.
             </p>
@@ -127,7 +261,7 @@ export default function App() {
               />
               <p className="lead large">
                 Combining engineering knowledge with practical industry
-                experience, Civi Craft Edge prepares aspiring civil engineers to
+                experience, CiviCraft Edge prepares aspiring civil engineers to
                 meet real-world challenges and grow into confident,
                 industry-ready professionals.
               </p>
@@ -142,11 +276,11 @@ export default function App() {
                 [
                   "02",
                   "Learn from real-world projects",
-                  "Explore practical case studies from landmark projects including Metro Rail systems, Railway infrastructure, Seven-Star Hospitals, Multi-Storied Buildings, Roads & Bridges, Prefabricated Structures, and international infrastructure developments. Understand the complete project lifecycle from planning and execution to monitoring, control, and successful delivery.",
+                  "Explore practical case studies from landmark projects including Metro Rail systems, Railway infrastructure, Seven-Star Hospitals, Multistorey Buildings, Roads & Bridges, Pre-Engineered Buildings (PEB), and international infrastructure developments. Understand the complete project lifecycle from planning and execution to monitoring, control, and successful delivery.",
                 ],
                 [
                   "03",
-                  "Career readiness",
+                  "Industry readiness",
                   "Build the skills employers value most, with expert mentoring, modern construction practices, international standards, professional development and career guidance.",
                 ],
               ].map(([number, title, copy]) => (
@@ -210,24 +344,26 @@ export default function App() {
         </section>
 
         <section id="join" className="section join-section">
-          <div className="container">
+          <div className="container split-content join-layout">
             <SectionHeading
               label="Who can join"
               title="A pathway for aspiring and transitioning construction professionals."
               lead="Designed for individuals with a civil engineering background who want to develop practical skills, gain industry exposure, and build successful careers in the construction and infrastructure sector."
             />
-            <h5>This program is ideal for:</h5>
-            <div className="pill-grid">
-              {[
-                "Diploma/B.Tech/M.Tech Civil Engineering Students",
-                "Civil Engineering Graduates",
-                "Professionals from non-construction sectors seeking a career transition",
-                "Retired engineers looking to enter or re-enter the construction industry",
-                "Technical professionals interested in infrastructure and project management",
-                "Individuals seeking practical exposure to construction project execution and quality management",
-              ].map((item) => (
-                <span key={item}>{item}</span>
-              ))}
+            <div className="join-audience">
+              <h3 className="join-subtitle">This program is ideal for:</h3>
+              <div className="pill-grid">
+                {[
+                  "Diploma/B.Tech/M.Tech Civil Engineering Students",
+                  "Civil Engineering Graduates",
+                  "Professionals from non-construction sectors seeking a career transition",
+                  "Retired engineers looking to enter or re-enter the construction industry",
+                  "Technical professionals interested in infrastructure and project management",
+                  "Individuals seeking practical exposure to construction project execution and quality management",
+                ].map((item) => (
+                  <span key={item}>{item}</span>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -296,9 +432,9 @@ export default function App() {
                   (ISO 9001:2015 and ISO 45001:2018)
                 </p>
                 <p>
-                  Over 30 years in construction of multistorey buildings, Seven
-                  star hospitals and infrastructure across India, the UAE and
-                  Qatar, including major metro rail projects.
+                  Over 30 years in construction of multistorey buildings,
+                  Seven-Star Hospitals and infrastructure across India, the UAE
+                  and Qatar, including major metro rail projects.
                 </p>
               </div>
               <div className="roles">
@@ -331,30 +467,65 @@ export default function App() {
             name="queryForm"
             method="POST"
             id="google-sheet-form"
+            onSubmit={handleQuerySubmit}
           >
             <p className="eyebrow">Send us a query</p>
             <label>
               Name
-              <input autoComplete="name" name="name" required />
+              <input autoComplete="name" name="Name" required />
             </label>
             <label>
               Phone number
-              <input autoComplete="tel" name="contact" type="tel" required />
+              <input autoComplete="tel" name="Phone" type="tel" required />
             </label>
             <label>
               Email
-              <input autoComplete="email" name="email" type="email" required />
+              <input autoComplete="email" name="Mail" type="email" required />
             </label>
             <label>
               Query
-              <textarea name="query" rows={4} required />
+              <textarea name="Query" rows={4} required />
             </label>
-            <button className="button primary" type="submit" id="submit-btn">
-              Submit <Arrow />
+            {formMessage && (
+              <p
+                className={`form-status ${formStatus}`}
+                role="status"
+                aria-live="polite"
+              >
+                {formMessage}
+              </p>
+            )}
+            <button
+              className="button primary"
+              type="submit"
+              id="submit-btn"
+              disabled={formStatus === "submitting"}
+            >
+              {formStatus === "submitting" ? "Submitting..." : "Submit"}{" "}
+              <Arrow />
             </button>
+            <p className="recaptcha-note">
+              This site is protected by reCAPTCHA and the Google{" "}
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Privacy Policy
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://policies.google.com/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Terms of Service
+              </a>{" "}
+              apply.
+            </p>
           </form>
           <div className="contact-card">
-            <p className="contact-label">Contact us</p>
+            <p className="eyebrow">Contact us</p>
             <a href="mailto:civicraftedge@gmail.com">
               <svg viewBox="0 0 24 24" aria-label="Email" role="img">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -396,7 +567,7 @@ export default function App() {
         <div className="footer-bottom">
           <a className="brand footer-brand" href="#top">
             <span>
-              CiviCraft <b>EDGE</b>
+              CiviCraft <b>Edge</b>
             </span>
           </a>
           <p>© 2026 CiviCraft Edge</p>

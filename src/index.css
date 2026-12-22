@@ -119,6 +119,13 @@
   transform: scaleX(1);
 }
 
+.header-actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  margin-left: clamp(22px, 3.5vw, 56px);
+}
+
 .header-cta {
   align-items: center;
   border-left: 1px solid var(--line);
@@ -127,9 +134,64 @@
   font-size: 14px;
   font-weight: 600;
   gap: 9px;
-  margin-left: clamp(22px, 3.5vw, 56px);
   padding-left: clamp(22px, 3.5vw, 46px);
   text-decoration: none;
+}
+
+.menu-toggle {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--navy);
+  cursor: pointer;
+  display: none;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+  width: 40px;
+}
+
+.menu-toggle svg,
+.mobile-nav-cta svg {
+  fill: none;
+  height: 20px;
+  stroke: currentColor;
+  stroke-linecap: square;
+  stroke-width: 1.5;
+  width: 20px;
+}
+
+.mobile-nav {
+  background: rgba(251, 249, 244, 0.98);
+  border-bottom: 1px solid var(--line);
+  display: none;
+  flex-direction: column;
+  padding: 12px 24px 20px;
+  position: sticky;
+  top: 60px;
+  z-index: 19;
+  backdrop-filter: blur(12px);
+}
+
+.mobile-nav a {
+  border-top: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 13px 0;
+  text-decoration: none;
+}
+
+.mobile-nav a:first-child {
+  border-top: 0;
+}
+
+.mobile-nav-cta {
+  align-items: center;
+  color: #87601e;
+  display: inline-flex;
+  font-weight: 600;
+  gap: 8px;
 }
 
 .header-cta svg,
@@ -153,7 +215,7 @@
 .hero-image {
   background-image:
     linear-gradient(90deg, var(--navy) 2%, rgba(13, 32, 52, 0.95) 24%, rgba(13, 32, 52, 0.25) 70%),
-    url("/civil-engineer-hero.png");
+    url("/civil-engineer-hero.jpg");
   background-position: center;
   background-size: cover;
   inset: 0 0 0 38%;
@@ -379,19 +441,16 @@ footer h2 {
   height: 34px;
 }
 
-.feature-card:nth-child(3) .line-icon {
-  align-items: center;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  height: 58px;
-  justify-content: center;
-  width: 58px;
+.feature-card:nth-child(3) .line-icon span:nth-child(1) {
+  height: 24px;
 }
 
-.feature-card:nth-child(3) .line-icon span {
-  height: 1px;
-  margin: 0 -2px;
-  width: 14px;
+.feature-card:nth-child(3) .line-icon span:nth-child(2) {
+  height: 40px;
+}
+
+.feature-card:nth-child(3) .line-icon span:nth-child(3) {
+  height: 58px;
 }
 
 .feature-card h3,
@@ -540,11 +599,29 @@ footer h2 {
   color: #b9c4ce;
 }
 
+.join-layout {
+  align-items: start;
+}
+
+.join-audience {
+  padding-top: 6px;
+}
+
+.join-subtitle {
+  color: var(--gold-light);
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin: 0 0 20px;
+  text-transform: uppercase;
+}
+
 .pill-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 55px;
+  margin-top: 0;
 }
 
 .pill-grid span {
@@ -820,24 +897,61 @@ footer {
   justify-self: end;
 }
 
+.query-form .button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
+}
+
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
+.recaptcha-note {
+  color: #8998a5;
+  font-size: 0.75rem;
+  grid-column: 1 / -1;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.recaptcha-note a {
+  color: #cad2d8;
+  text-decoration: underline;
+}
+
+.form-status {
+  font-size: 0.9375rem;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px 14px;
+}
+
+.form-status.success {
+  background: rgba(37, 211, 102, 0.14);
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  color: #b7f5cc;
+}
+
+.form-status.error {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fecaca;
+}
+
 .contact-card {
   align-self: stretch;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
   border: 1px solid rgba(255, 255, 255, 0.14);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   min-width: 0;
   padding: clamp(24px, 3vw, 36px);
 }
 
-.contact-label {
-  color: var(--gold-light);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  margin: 0 0 18px;
-  text-transform: uppercase;
+.contact-card .eyebrow {
+  margin-bottom: 22px;
 }
 
 .contact-card a {
@@ -876,7 +990,7 @@ footer {
   display: inline-flex;
   font-size: 14px;
   font-weight: 600;
-  margin-top: 16px;
+  margin-top: auto;
   padding: 14px 20px;
   transition: background 180ms ease;
 }
@@ -909,8 +1023,21 @@ footer h2 {
     display: none;
   }
 
-  .header-cta {
+  .header-actions {
     margin-left: auto;
+  }
+
+  .header-cta {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-nav {
+    display: flex;
   }
 
   .hero-image {
@@ -956,11 +1083,25 @@ footer h2 {
     padding: 0 20px;
   }
 
+  .mobile-nav {
+    padding: 12px 20px 20px;
+    top: 68px;
+  }
+
+  .header-cta span {
+    border: 0;
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+  }
+
   .header-cta {
     border: 0;
-    font-size: 0;
-    margin-left: auto;
-    padding-left: 15px;
+    padding-left: 8px;
   }
 
   .header-cta svg {
@@ -980,7 +1121,7 @@ footer h2 {
   .hero-image {
     background-image:
       linear-gradient(90deg, rgba(13, 32, 52, 0.98), rgba(13, 32, 52, 0.48)),
-      url("/civil-engineer-hero.png");
+      url("/civil-engineer-hero.jpg");
     background-position: 62% center;
   }
 
