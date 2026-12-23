@@ -771,21 +771,23 @@ footer h2 {
   grid-template-columns: minmax(280px, 0.8fr) minmax(400px, 1.2fr);
 }
 
-.mentor-monogram {
-  align-items: center;
-  border: 1px solid var(--gold);
+.mentor-photo {
+  border: 2px solid var(--gold);
   border-radius: 50%;
-  color: var(--gold-light);
-  display: flex;
-  font-family: "DM Serif Display", serif;
-  font-size: 27px;
-  height: 86px;
-  justify-content: center;
-  margin: 15px 0 33px;
-  width: 86px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  display: block;
+  height: clamp(144px, 14vw, 180px);
+  margin: 8px 0 28px;
+  object-fit: cover;
+  object-position: center 15%;
+  width: clamp(144px, 14vw, 180px);
 }
 
-.mentor-intro > p:not(.mentor-monogram) {
+.mentor-intro h2 {
+  font-size: clamp(28px, 2.6vw, 36px);
+}
+
+.mentor-intro > p {
   color: #aebac4;
   font-size: 1rem;
   line-height: 1.75;

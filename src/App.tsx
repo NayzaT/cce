@@ -426,7 +426,11 @@ export default function App() {
             <p className="eyebrow">Founder and mentor</p>
             <div className="mentor-layout">
               <div className="mentor-intro">
-                <p className="mentor-monogram">MT</p>
+                <img
+                  className="mentor-photo"
+                  src="/mentor-thahir.jpg"
+                  alt="Muhammad Thahir, Founder and Mentor at CiviCraft Edge"
+                />
                 <h2>Muhammad Thahir</h2>
                 <p className="credentials">
                   <b>PMP, PRINCE2 Agile, C.Eng, PE, Lead Auditor</b> <br />
