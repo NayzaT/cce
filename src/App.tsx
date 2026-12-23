@@ -348,7 +348,7 @@ export default function App() {
             <SectionHeading
               label="Who can join"
               title="A pathway for aspiring and transitioning construction professionals."
-              lead="Designed for individuals with a civil engineering background who want to develop practical skills, gain industry exposure, and build successful careers in the construction and infrastructure sector."
+              lead="This program is designed for individuals with a civil engineering background who aspire to develop practical skills, gain industry exposure, and pursue successful careers in the construction and infrastructure sectors."
             />
             <div className="join-audience">
               <h3 className="join-subtitle">This program is ideal for:</h3>
@@ -400,7 +400,7 @@ export default function App() {
           <div className="container split-content">
             <SectionHeading
               label="Industry interaction"
-              title="Career opportunities."
+              title="Career Opportunities."
               lead="Outstanding participants may have opportunities to:"
             />
             <div>
@@ -413,8 +413,9 @@ export default function App() {
                 ]}
               />
               <p className="footnote">
-                Opportunities are not guaranteed and depend on performance and
-                employer requirements.
+                Career opportunities are subject to individual competencies,
+                performance, and the specific requirements of prospective
+                employers.
               </p>
             </div>
           </div>
@@ -432,9 +433,11 @@ export default function App() {
                   (ISO 9001:2015 and ISO 45001:2018)
                 </p>
                 <p>
-                  Over 30 years in construction of multistorey buildings,
-                  Seven-Star Hospitals and infrastructure across India, the UAE
-                  and Qatar, including major metro rail projects.
+                  Leveraging over 30 years of extensive international
+                  construction experience across India, the UAE, and Qatar,
+                  spanning multi-storey buildings, prestigious seven-star
+                  hospital projects, and major infrastructure developments,
+                  including metro rail systems, railways, roads, and bridges.
                 </p>
               </div>
               <div className="roles">
